@@ -6,7 +6,8 @@
   "scripts": {
     "test": "vitest run --passWithNoTests",
     "build": "tsc",
-    "dev": "tsx src/cli/index.ts"
+    "dev": "tsx src/cli/index.ts",
+    "check": "tsx src/engine/check.ts"
   },
   "repository": {
     "type": "git",

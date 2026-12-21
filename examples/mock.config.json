@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "resources": {
+    "products": [{ "id": "p1", "name": "T-Shirt", "price": 999 }]
+  },
+  "routes": [
+    { "method": "GET", "path": "/api/products", "resource": "products", "operation": "list" },
+    { "method": "GET", "path": "/api/products/:id", "resource": "products", "operation": "read" },
+    { "method": "POST", "path": "/api/products", "resource": "products", "operation": "create" },
+    { "method": "PATCH", "path": "/api/products/:id", "resource": "products", "operation": "update" },
+    { "method": "DELETE", "path": "/api/products/:id", "resource": "products", "operation": "delete" },
+    { "method": "GET", "path": "/api/unavailable", "status": 503, "response": { "error": "Service unavailable" }, "delayMs": 500 }
+  ]
+}
