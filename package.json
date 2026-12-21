@@ -7,7 +7,8 @@
     "test": "vitest run --passWithNoTests",
     "build": "tsc",
     "dev": "tsx src/cli/index.ts",
-    "check": "tsx src/engine/check.ts"
+    "check": "tsx src/engine/check.ts",
+    "dev:server": "tsx src/engine/dev.ts"
   },
   "repository": {
     "type": "git",
