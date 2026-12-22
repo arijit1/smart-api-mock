@@ -25,7 +25,10 @@
         "additionalProperties": false,
         "properties": {
           "method": { "enum": ["GET", "POST", "PATCH", "DELETE"] },
-          "path": { "type": "string", "pattern": "^/" },
+          "path": {
+  "type": "string",
+  "pattern": "^/(?:[A-Za-z0-9._~-]+/)*[A-Za-z0-9._~-]+(?:/:id)?$"
+},
           "status": { "type": "integer", "minimum": 200, "maximum": 599 },
           "delayMs": { "type": "integer", "minimum": 0, "maximum": 10000 },
           "response": {},

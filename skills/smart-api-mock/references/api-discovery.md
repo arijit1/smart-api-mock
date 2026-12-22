@@ -29,7 +29,6 @@ Supported methods:
 
 - GET
 - POST
-- PUT
 - PATCH
 - DELETE
 

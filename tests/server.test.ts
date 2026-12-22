@@ -132,3 +132,72 @@ describe("startServer", () => {
     await expect(fetch(`${server.url}/api/products`)).rejects.toThrow();
   });
 });
+
+describe("Additional coverage", () => {
+  it("retrieves a newly created record using its generated ID", async () => {
+    const created = await request(app)
+      .post("/api/products")
+      .send({ name: "Keyboard", price: 1999 });
+
+    expect(created.status).toBe(201);
+
+    const retrieved = await request(app)
+      .get(`/api/products/${created.body.id}`);
+
+    expect(retrieved.status).toBe(200);
+    expect(retrieved.body).toEqual(created.body);
+  });
+
+  it("resets resource state when a new app is created", async () => {
+    await request(app)
+      .post("/api/products")
+      .send({ name: "Keyboard" });
+
+    const freshApp = createApp(config);
+    const res = await request(freshApp).get("/api/products");
+
+    expect(res.body).toHaveLength(2);
+  });
+
+  it("removes a deleted record from the collection", async () => {
+    await request(app).delete("/api/products/p1");
+
+    const res = await request(app).get("/api/products");
+
+    expect(res.body).toHaveLength(1);
+    expect(res.body.some((item: { id: string }) => item.id === "p1"))
+      .toBe(false);
+  });
+
+  it("rejects an invalid PATCH payload", async () => {
+    const res = await request(app)
+      .patch("/api/products/p1")
+      .send([1, 2, 3]);
+
+    expect(res.status).toBe(400);
+  });
+
+  it.each([
+    ["array", [{ name: "Laptop" }]],
+    ["boolean", false],
+    ["number", 42],
+    ["string", "healthy"],
+    ["null", null]
+  ])("supports a static %s response", async (_, response) => {
+    const staticApp = createApp({
+      version: 1,
+      routes: [
+        {
+          method: "GET",
+          path: "/api/test",
+          response
+        }
+      ]
+    });
+
+    const res = await request(staticApp).get("/api/test");
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual(response);
+  });
+});

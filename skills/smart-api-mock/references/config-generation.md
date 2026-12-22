@@ -74,10 +74,10 @@ Example:
 
 ```json
 {
-  "method": "PUT",
+  "method": "PATCH",
   "path": "/api/products/:id",
   "resource": "products",
-  "operation": "replace"
+  "operation": "update"
 }
 ```
 

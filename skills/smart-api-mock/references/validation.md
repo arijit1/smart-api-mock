@@ -52,7 +52,6 @@ Validate operation compatibility:
 | GET collection | list |
 | GET with :id | read |
 | POST collection | create |
-| PUT with :id | replace |
 | PATCH with :id | update |
 | DELETE with :id | delete |
 

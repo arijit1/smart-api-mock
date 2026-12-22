@@ -56,7 +56,7 @@ do not require shared mutable state.
 Use stateful resources when related endpoints
 operate on the same collection of records.
 
-Do not assume every POST, PUT or DELETE request
+Do not assume every POST or DELETE request
 represents a CRUD operation.
 
 ## 4. Identify CRUD Relationships
@@ -71,7 +71,6 @@ Supported stateful operations:
 | GET collection | list |
 | GET single record | read |
 | POST | create |
-| PUT | replace |
 | PATCH | update |
 | DELETE | delete |
 
@@ -80,7 +79,6 @@ Example resource grouping:
 - GET /api/products
 - GET /api/products/:id
 - POST /api/products
-- PUT /api/products/:id
 - PATCH /api/products/:id
 - DELETE /api/products/:id
 

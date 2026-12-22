@@ -82,3 +82,90 @@ describe("validateConfig", () => {
     expect(problemsOf({ version: 1, resources, routes: [route] })).toContain("must not use a path parameter");
   });
 });
+
+describe("Additional schema validation", () => {
+  it("rejects an empty routes array", () => {
+    expect(problemsOf({
+      version: 1,
+      routes: []
+    })).toContain("routes");
+  });
+
+  it("rejects unsupported HTTP methods", () => {
+    expect(problemsOf({
+      version: 1,
+      routes: [
+        { method: "TRACE", path: "/api/test", response: {} }
+      ]
+    })).toContain("method");
+  });
+
+  it("rejects invalid HTTP status codes", () => {
+    expect(problemsOf({
+      version: 1,
+      routes: [
+        { method: "GET", path: "/api/test", status: 999, response: {} }
+      ]
+    })).toContain("status");
+  });
+
+  it("rejects negative response delays", () => {
+    expect(problemsOf({
+      version: 1,
+      routes: [
+        { method: "GET", path: "/api/test", delayMs: -1, response: {} }
+      ]
+    })).toContain("delayMs");
+  });
+
+  it("rejects delays exceeding the maximum", () => {
+    expect(problemsOf({
+      version: 1,
+      routes: [
+        { method: "GET", path: "/api/test", delayMs: 10001, response: {} }
+      ]
+    })).toContain("delayMs");
+  });
+
+  it("rejects resource records with numeric IDs", () => {
+    expect(problemsOf({
+      version: 1,
+      resources: {
+        products: [{ id: 123 }]
+      },
+      routes: [listRoute]
+    })).toContain("id");
+  });
+
+  it("accepts arbitrary nested JSON response structures", () => {
+    expect(problemsOf({
+      version: 1,
+      routes: [
+        {
+          method: "GET",
+          path: "/api/test",
+          response: {
+            data: [1, "hello", { active: true }, null]
+          }
+        }
+      ]
+    })).toBe("");
+  });
+});
+
+it.todo("accepts PUT with replace operation");
+
+describe("V1 path restrictions", () => {
+  it.each([
+    "/api/products?category=shoes",
+    "/api/users/:id/orders",
+    "/api/users/:id/orders/:orderId"
+  ])("rejects unsupported path %s", (path) => {
+    expect(problemsOf({
+      version: 1,
+      routes: [
+        { method: "GET", path, response: {} }
+      ]
+    })).not.toBe("");
+  });
+});
