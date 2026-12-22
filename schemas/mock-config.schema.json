@@ -4,9 +4,7 @@
   "required": ["version", "routes"],
   "additionalProperties": false,
   "properties": {
-    "version": {
-      "const": 1
-    },
+    "version": { "const": 1 },
     "resources": {
       "type": "object",
       "additionalProperties": {
@@ -14,12 +12,7 @@
         "items": {
           "type": "object",
           "required": ["id"],
-          "properties": {
-            "id": {
-              "type": "string",
-              "minLength": 1
-            }
-          }
+          "properties": { "id": { "type": "string", "minLength": 1 } }
         }
       }
     },
@@ -31,50 +24,22 @@
         "required": ["method", "path"],
         "additionalProperties": false,
         "properties": {
-          "method": {
-            "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"]
-          },
-          "path": {
-            "type": "string",
-            "pattern": "^/(?:[A-Za-z0-9._~-]+/)*[A-Za-z0-9._~-]+(?:/:id)?$"
-          },
-          "status": {
-            "type": "integer",
-            "minimum": 200,
-            "maximum": 599
-          },
-          "delayMs": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 10000
-          },
+          "method": { "enum": ["GET", "POST", "PATCH", "DELETE"] },
+          "path": { "type": "string", "pattern": "^/" },
+          "status": { "type": "integer", "minimum": 200, "maximum": 599 },
+          "delayMs": { "type": "integer", "minimum": 0, "maximum": 10000 },
           "response": {},
-          "resource": {
-            "type": "string",
-            "minLength": 1
-          },
-          "operation": {
-            "enum": ["list", "read", "create", "replace", "update", "delete"]
-          }
+          "resource": { "type": "string", "minLength": 1 },
+          "operation": { "enum": ["list", "read", "create", "update", "delete"] }
         },
         "oneOf": [
           {
             "required": ["response"],
-            "not": {
-              "anyOf": [
-                { "required": ["resource"] },
-                { "required": ["operation"] }
-              ]
-            }
+            "not": { "anyOf": [{ "required": ["resource"] }, { "required": ["operation"] }] }
           },
           {
             "required": ["resource", "operation"],
-            "not": {
-              "anyOf": [
-                { "required": ["response"] },
-                { "required": ["status"] }
-              ]
-            }
+            "not": { "anyOf": [{ "required": ["response"] }, { "required": ["status"] }] }
           }
         ]
       }
