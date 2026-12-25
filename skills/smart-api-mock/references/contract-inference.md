@@ -45,19 +45,52 @@ endpoints, including objects, arrays and primitives.
 
 ## 3. Classify Endpoint Behaviour
 
-Classify each endpoint as either:
+Classify every endpoint into exactly one category.
 
-- Static response
-- Stateful resource operation
+### Static
 
-Use static responses for independent endpoints that
-do not require shared mutable state.
+The response does not depend on mutable state,
+previous requests or custom business logic.
 
-Use stateful resources when related endpoints
-operate on the same collection of records.
+### Stateful CRUD
 
-Do not assume every POST or DELETE request
-represents a CRUD operation.
+The required behaviour can be accurately represented
+using supported resource operations:
+list, read, create, update and delete.
+
+### Unsupported
+
+The required behaviour cannot be represented by
+the current mock engine.
+
+Examples include:
+
+- Custom state transitions
+- Conditional resource mutations
+- Cross-resource transactions
+- Business workflow execution
+- Authentication and authorization logic
+
+For example:
+
+- GET /api/inventory/availability
+- POST /api/inventory/reserve
+
+If reserving inventory changes the available quantity
+and subsequent requests must reflect that change,
+both endpoints require shared business logic beyond
+standard CRUD.
+
+A supported HTTP method and path do not imply
+supported endpoint behaviour.
+
+Do not substitute required stateful behaviour
+with static success responses.
+
+Exclude unsupported endpoints and report the reason.
+
+If no supported endpoints remain, do not generate
+a configuration file.
 
 ## 4. Identify CRUD Relationships
 
